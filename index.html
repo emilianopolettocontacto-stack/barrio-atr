@@ -88,7 +88,7 @@ button.sec{background:#353b52;color:#fff}
   function fail(t){ if(window.ATR) return; btn.textContent='No pudo cargar'; var p=document.getElementById('err')||btn.parentNode.insertBefore(document.createElement('p'),btn.nextSibling); p.id='err'; p.style.color='#ff8a8a'; p.style.whiteSpace='pre-line'; p.textContent=/WebGL/i.test(t)?'Tu navegador tiene apagados los gráficos 3D (WebGL).\n1) Escribí chrome://restart en la barra de direcciones y volvé a abrir el juego.\n2) Si sigue igual: en chrome://settings/system activá la aceleración de gráficos.\n3) Si sigue igual: reiniciá la compu o probá con otro navegador.':'Error: '+t+' (sacá captura y pasámela)'; }
   addEventListener('error',function(e){ fail(e.message||('no se pudo bajar '+((e.target&&e.target.src)||'un archivo'))); },true);
   addEventListener('unhandledrejection',function(e){ fail(String(e.reason)); });
-  setTimeout(function(){ if(!window.ATR) fail('tardó demasiado en cargar. Si sigue bajando, esperá un poco'); },25000);
+  setTimeout(function(){ if(!window.ATR && !document.getElementById('err')) fail('tardó demasiado en cargar. Si sigue bajando, esperá un poco'); },25000);
 })();
 </script>
 <script>
