@@ -1757,7 +1757,7 @@ function cabeza(a,b){                       // cráneo con mandíbula y mentón,
 
 // ---- armado ----
 const HUESOS=[ // nombre, padre, x, y, z
-  ['hips',null,0,.92,0],['torso','hips',0,.1,0],['head','torso',0,.6,0],['eyes','head',0,.195,.118],
+  ['hips',null,0,.92,0],['torso','hips',0,.1,0],['head','torso',0,.6,0],['eyes','head',0,.192,.127],
   ['aUL','torso',-.232,.43,0],['aLL','aUL',0,-.28,0],['aUR','torso',.232,.43,0],['aLR','aUR',0,-.28,0],
   ['lUL','hips',-.095,-.05,0],['lLL','lUL',0,-.42,0],['lUR','hips',.095,-.05,0],['lLR','lUR',0,-.42,0]];
 function armador(girth){
@@ -1797,23 +1797,22 @@ function detalle(a,o){
   a.add('head',skin,cabeza(30,24),0,.17,0);
   for(const s of [-1,1]){
     a.add('head',skin,aro(.028,.011,Math.PI*1.5),s*.146,.17,0,0,s*Math.PI/2,s*.9);
-    a.add('head',tono(skin,.86),bola(.036,1.15,.8,.35),s*.055,.196,.117);
-    a.add('eyes',blanco,bola(.025,1.15,.78,.62),s*.055,0,.003);
-    a.add('eyes',0x4a3022,bola(.0125,1,1,.5),s*.053,-.001,.019);
-    a.add('eyes',0x08080a,bola(.0062,1,1,.5,8,6),s*.053,-.001,.0255);
-    a.add('head',skin,tubo([[s*.085,.208,.128],[s*.055,.222,.145],[s*.025,.21,.138]],.0065));
-    a.add('head',style==='pelado'?0x8a8a8a:hair,tubo([[s*.095,.232,.126],[s*.055,.246,.146],[s*.022,.236,.142]],.0075));
+    a.add('eyes',blanco,bola(.031,1.1,.95,.6,16,12),s*.056,0,.002);
+    a.add('eyes',0x5a3a26,bola(.017,1,1,.45,14,10),s*.054,-.001,.0175);
+    a.add('eyes',0x0c0a0c,bola(.0095,1,1,.45,10,8),s*.054,-.001,.0235);
+    a.add('eyes',0xffffff,bola(.0038,1,1,.5,6,5),s*.054+.006,.006,.0275);
+    a.add('head',style==='pelado'?0x8a8a8a:hair,tubo([[s*.094,.236,.127],[s*.056,.249,.147],[s*.022,.24,.142]],.0062));
   }
   a.add('head',skin,cil(.008,.019,.07,8),0,.165,.139,-.32);
   a.add('head',skin,bola(.02,1.05,.82,.9),0,.135,.147);
   for(const s of [-1,1]) a.add('head',skin,bola(.012,1,.85,.9,8,6),s*.017,.133,.138);
-  a.add('head',labio,tubo([[-.045,.093,.127],[-.018,.097,.14],[0,.093,.141],[.018,.097,.14],[.045,.093,.127]],.0065));
-  a.add('head',tono(skin,.8),tubo([[-.032,.078,.13],[0,.072,.14],[.032,.078,.13]],.008));
+  a.add('head',labio,tubo([[-.044,.102,.126],[-.022,.094,.138],[0,.092,.141],[.022,.094,.138],[.044,.102,.126]],.007));
   // pelo
   if(style!=='pelado'){
     a.add('head',hair,bola(.165,.98,1.1,1.04,26,14,0,Math.PI*2,0,Math.PI*.36),0,.174,-.008,-.22);
     a.add('head',hair,bola(.161,.99,1.08,1.02,22,14,Math.PI*.98,Math.PI*1.04,Math.PI*.2,Math.PI*.5),0,.17,-.012);
-    for(let i=0;i<9;i++){ const x=-.1+i*.025; a.add('head',i%2?hair:tono(hair,1.25),bola(.032,.8,.55,1.5,8,6),x,.327-x*x*1.7,.07-x*x*1.2,.35,x*3,0); }
+    a.add('head',hair,bola(.085,1.5,.34,.72,18,10),-.02,.305,.062,.42,0,.14);
+    a.add('head',tono(hair,1.18),bola(.06,1.35,.3,.78,16,8),.052,.303,.064,.44,0,-.24);
     for(const s of [-1,1]) a.add('head',hair,caja(.018,.07,.04,.008),s*.142,.2,.03);
   } else for(const s of [-1,1]) a.add('head',hair,bola(.05,.5,1,1.6,10,8),s*.138,.2,-.04);
   if(style==='largo'){ a.add('head',hair,torno([[.168,-.02],[.182,.09],[.166,.2],[.14,.27]],20).scale(1,1,.55),0,0,-.085); for(const s of [-1,1]) a.add('head',hair,capsula(.032,.2),s*.14,.08,.02,0,0,s*.08); }
